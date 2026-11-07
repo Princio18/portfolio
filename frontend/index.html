@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio de développeur full stack : compétences, projets, parcours et contact."
+    />
+    <meta name="author" content="Princio Kwassi DOKPO" />
+    <meta name="theme-color" content="#0b0f17" />
+    <script>
+      ;(() => {
+        try {
+          const savedTheme = localStorage.getItem('portfolio-theme')
+          const dark = savedTheme === 'light' ? false : true
+          const root = document.documentElement
+          root.classList.toggle('dark', dark)
+          root.style.colorScheme = dark ? 'dark' : 'light'
+          const meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', dark ? '#0b0f17' : '#f6f8fb')
+          const savedLanguage = localStorage.getItem('portfolio-lang')
+          if (savedLanguage === 'en' || savedLanguage === 'fr') {
+            root.lang = savedLanguage
+          }
+        } catch {
+          document.documentElement.classList.add('dark')
+        }
+      })()
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Princio Kwassi DOKPO — Développeur Full Stack" />
+    <meta
+      property="og:description"
+      content="Développeur full stack avec 3 ans d'expérience : React, Node.js, API REST et bases de données SQL."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <title>Princio Kwassi DOKPO — Développeur Full Stack</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

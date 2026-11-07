@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Aperçu du projet Plateforme de gestion de tâches">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e1420"/>
+      <stop offset="1" stop-color="#101c1a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4fd1a5"/>
+      <stop offset="1" stop-color="#2b9b78"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <g opacity=".14" stroke="#4fd1a5" stroke-width="1">
+    <path d="M0 120h1280M0 240h1280M0 360h1280M0 480h1280M0 600h1280"/>
+    <path d="M160 0v720M320 0v720M480 0v720M640 0v720M800 0v720M960 0v720M1120 0v720"/>
+  </g>
+  <text x="72" y="104" fill="#4fd1a5" font-family="JetBrains Mono, monospace" font-size="20" letter-spacing="4">PROJET 01</text>
+  <text x="72" y="168" fill="#e6eaf2" font-family="Inter, system-ui, sans-serif" font-size="46" font-weight="700">Plateforme de gestion de tâches</text>
+  <g transform="translate(72 224)">
+    <rect width="340" height="408" rx="18" fill="#131926" stroke="#232c3e"/>
+    <rect x="24" y="24" width="140" height="16" rx="8" fill="#4fd1a5"/>
+    <g fill="#232c3e">
+      <rect x="24" y="68" width="292" height="76" rx="12"/>
+      <rect x="24" y="160" width="292" height="76" rx="12"/>
+      <rect x="24" y="252" width="292" height="76" rx="12"/>
+    </g>
+    <g fill="#94a0b8">
+      <rect x="44" y="92" width="190" height="10" rx="5"/>
+      <rect x="44" y="110" width="120" height="10" rx="5" opacity=".6"/>
+      <rect x="44" y="184" width="160" height="10" rx="5"/>
+      <rect x="44" y="202" width="210" height="10" rx="5" opacity=".6"/>
+      <rect x="44" y="276" width="230" height="10" rx="5"/>
+    </g>
+  </g>
+  <g transform="translate(444 224)">
+    <rect width="340" height="408" rx="18" fill="#131926" stroke="#232c3e"/>
+    <rect x="24" y="24" width="96" height="16" rx="8" fill="#e6eaf2" opacity=".7"/>
+    <g fill="#232c3e">
+      <rect x="24" y="68" width="292" height="76" rx="12"/>
+      <rect x="24" y="160" width="292" height="76" rx="12"/>
+    </g>
+    <g fill="#94a0b8">
+      <rect x="44" y="92" width="200" height="10" rx="5"/>
+      <rect x="44" y="184" width="140" height="10" rx="5"/>
+    </g>
+    <rect x="24" y="252" width="292" height="76" rx="12" fill="url(#accent)" opacity=".85"/>
+    <rect x="44" y="276" width="180" height="10" rx="5" fill="#06100c" opacity=".6"/>
+  </g>
+  <g transform="translate(816 224)">
+    <rect width="340" height="408" rx="18" fill="#131926" stroke="#232c3e"/>
+    <rect x="24" y="24" width="120" height="16" rx="8" fill="#4fd1a5" opacity=".65"/>
+    <g fill="#232c3e">
+      <rect x="24" y="68" width="292" height="76" rx="12"/>
+      <rect x="24" y="160" width="292" height="76" rx="12"/>
+      <rect x="24" y="252" width="292" height="76" rx="12"/>
+    </g>
+    <g fill="#94a0b8">
+      <rect x="44" y="92" width="170" height="10" rx="5"/>
+      <rect x="44" y="184" width="220" height="10" rx="5"/>
+      <rect x="44" y="276" width="150" height="10" rx="5"/>
+    </g>
+  </g>
+</svg>

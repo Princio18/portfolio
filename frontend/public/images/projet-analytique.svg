@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Aperçu du projet Tableau de bord analytique">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e1420"/>
+      <stop offset="1" stop-color="#101823"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fd1a5" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#4fd1a5" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg3)"/>
+  <text x="72" y="104" fill="#4fd1a5" font-family="JetBrains Mono, monospace" font-size="20" letter-spacing="4">PROJET 03</text>
+  <text x="72" y="168" fill="#e6eaf2" font-family="Inter, system-ui, sans-serif" font-size="46" font-weight="700">Tableau de bord analytique</text>
+  <g transform="translate(72 224)">
+    <rect width="732" height="408" rx="18" fill="#131926" stroke="#232c3e"/>
+    <g fill="#232c3e">
+      <rect x="32" y="32" width="160" height="14" rx="7"/>
+      <rect x="32" y="58" width="96" height="10" rx="5" opacity=".6"/>
+    </g>
+    <g stroke="#232c3e" stroke-width="1">
+      <path d="M32 320h668M32 260h668M32 200h668M32 140h668"/>
+    </g>
+    <path d="M32 300 C 110 270, 150 210, 220 232 S 320 300, 390 250 S 500 150, 560 172 S 640 230, 700 160 L 700 352 L 32 352 Z" fill="url(#area)"/>
+    <path d="M32 300 C 110 270, 150 210, 220 232 S 320 300, 390 250 S 500 150, 560 172 S 640 230, 700 160" fill="none" stroke="#4fd1a5" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#4fd1a5">
+      <circle cx="220" cy="232" r="6"/>
+      <circle cx="390" cy="250" r="6"/>
+      <circle cx="560" cy="172" r="6"/>
+      <circle cx="700" cy="160" r="6"/>
+    </g>
+  </g>
+  <g transform="translate(836 224)" font-family="Inter, system-ui, sans-serif">
+    <rect width="372" height="196" rx="18" fill="#131926" stroke="#232c3e"/>
+    <text x="28" y="56" fill="#94a0b8" font-size="18">Visiteurs</text>
+    <text x="28" y="118" fill="#e6eaf2" font-size="52" font-weight="700">24,8k</text>
+    <rect x="28" y="142" width="86" height="24" rx="12" fill="#4fd1a5" opacity=".18"/>
+    <text x="42" y="159" fill="#4fd1a5" font-size="14">+18 %</text>
+    <rect y="212" width="372" height="196" rx="18" fill="#131926" stroke="#232c3e"/>
+    <g fill="#232c3e">
+      <rect x="28" y="244" width="130" height="12" rx="6"/>
+      <rect x="28" y="272" width="316" height="10" rx="5" opacity=".55"/>
+      <rect x="28" y="296" width="250" height="10" rx="5" opacity=".55"/>
+      <rect x="28" y="320" width="286" height="10" rx="5" opacity=".55"/>
+      <rect x="28" y="344" width="200" height="10" rx="5" opacity=".55"/>
+    </g>
+    <rect x="28" y="372" width="120" height="18" rx="9" fill="#4fd1a5" opacity=".4"/>
+  </g>
+</svg>
