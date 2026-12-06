@@ -104,6 +104,7 @@ export default {
     categories: {
       ecommerce: 'E-commerce',
       vitrine: 'Showcase sites',
+      other: 'Other',
     },
     caseStudyLabels: {
       challenge: 'Context & challenge',
@@ -140,6 +141,18 @@ export default {
         title: 'Hospital Site',
         description:
           'Showcase site for a healthcare facility: services, teams and appointment booking.',
+      },
+      firstwork: {
+        title: 'Firstwork',
+        description: 'Web project — description to be completed.',
+      },
+      secondwork: {
+        title: 'Secondwork',
+        description: 'Web project — description to be completed.',
+      },
+      thirdwork: {
+        title: 'Thirdwork',
+        description: 'Web project — description to be completed.',
       },
     },
   },

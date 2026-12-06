@@ -12,7 +12,7 @@ export default function ProjectCard({ project, onOpenCaseStudy }) {
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition duration-300 hover:-translate-y-1.5 hover:border-accent/60 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-      <div className="relative aspect-video w-full overflow-hidden bg-bg">
+      <div className="project-media relative aspect-[3/2] w-full overflow-hidden bg-bg">
         {featured && (
           <span className="absolute left-3 top-3 z-10 rounded-full bg-accent px-2.5 py-1 text-[11px] font-semibold text-on-accent shadow">
             {t('projects.featured')}
@@ -24,9 +24,9 @@ export default function ProjectCard({ project, onOpenCaseStudy }) {
             alt={t('projects.screenshotAlt', { title })}
             loading="lazy"
             decoding="async"
-            width={1280}
-            height={720}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            width={800}
+            height={500}
+            className="h-full w-full object-cover group-hover:scale-105 motion-reduce:group-hover:scale-100"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center font-mono text-sm text-muted">
@@ -39,53 +39,57 @@ export default function ProjectCard({ project, onOpenCaseStudy }) {
         <h3 className="text-lg font-semibold">{title}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{description}</p>
 
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {tech.map((item) => (
-            <li
-              key={item}
-              className="rounded-md bg-bg px-2.5 py-1 font-mono text-xs text-accent"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
+        {tech.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {tech.map((item) => (
+              <li
+                key={item}
+                className="rounded-md bg-bg px-2.5 py-1 font-mono text-xs text-accent"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+        )}
 
-        <div className="mt-5 flex flex-wrap items-center gap-2">
-          {isLink(demo) && (
-            <a
-              href={demo}
-              target={isExternal(demo) ? '_blank' : undefined}
-              rel={isExternal(demo) ? 'noopener noreferrer' : undefined}
-              aria-label={t('projects.viewLabel', { title })}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-text transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              {t('projects.view')} <ExternalIcon width={14} height={14} />
-            </a>
-          )}
+        {(isLink(demo) || isLink(github) || (caseStudy && onOpenCaseStudy)) && (
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            {isLink(demo) && (
+              <a
+                href={demo}
+                target={isExternal(demo) ? '_blank' : undefined}
+                rel={isExternal(demo) ? 'noopener noreferrer' : undefined}
+                aria-label={t('projects.viewLabel', { title })}
+                className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-text transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {t('projects.view')} <ExternalIcon width={14} height={14} />
+              </a>
+            )}
 
-          {isLink(github) && (
-            <a
-              href={github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t('projects.sourceLabel', { title })}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <GithubIcon width={14} height={14} /> {t('projects.source')}
-            </a>
-          )}
+            {isLink(github) && (
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t('projects.sourceLabel', { title })}
+                className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <GithubIcon width={14} height={14} /> {t('projects.source')}
+              </a>
+            )}
 
-          {caseStudy && onOpenCaseStudy && (
-            <button
-              type="button"
-              onClick={() => onOpenCaseStudy(project)}
-              aria-label={t('projects.caseStudyLabel', { title })}
-              className="inline-flex items-center gap-1.5 rounded-md bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent transition-colors hover:bg-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              {t('projects.caseStudy')} <ArrowRightIcon width={14} height={14} />
-            </button>
-          )}
-        </div>
+            {caseStudy && onOpenCaseStudy && (
+              <button
+                type="button"
+                onClick={() => onOpenCaseStudy(project)}
+                aria-label={t('projects.caseStudyLabel', { title })}
+                className="inline-flex items-center gap-1.5 rounded-md bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent transition-colors hover:bg-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {t('projects.caseStudy')} <ArrowRightIcon width={14} height={14} />
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </article>
   )

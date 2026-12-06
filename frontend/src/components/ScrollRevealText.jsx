@@ -1,5 +1,11 @@
 import { Fragment, useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion'
 
 const DEFAULT_OFFSET = ['start end', 'end center']
 
@@ -15,13 +21,17 @@ function ScrollWord({ progress, index, total, startOpacity, children }) {
   )
 }
 
-function ScrollWords({ targetRef, words, startOpacity, offset }) {
+function ScrollWords({ targetRef, words, startOpacity, offset, smoothDuration }) {
   const { scrollYProgress } = useScroll({ target: targetRef, offset })
+  const smoothProgress = useSpring(scrollYProgress, {
+    duration: smoothDuration,
+    bounce: 0,
+  })
 
   return words.map((word, index) => (
     <Fragment key={`${word}-${index}`}>
       <ScrollWord
-        progress={scrollYProgress}
+        progress={smoothProgress}
         index={index}
         total={words.length}
         startOpacity={startOpacity}
@@ -60,6 +70,7 @@ export default function ScrollRevealText({
   mode = 'scroll',
   startOpacity = 0.18,
   offset = DEFAULT_OFFSET,
+  smoothDuration = 3,
 }) {
   const reduce = useReducedMotion()
   const targetRef = useRef(null)
@@ -83,6 +94,7 @@ export default function ScrollRevealText({
             words={words}
             startOpacity={startOpacity}
             offset={offset}
+            smoothDuration={smoothDuration}
           />
         )}
       </span>

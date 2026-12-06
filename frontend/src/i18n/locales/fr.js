@@ -104,6 +104,7 @@ export default {
     categories: {
       ecommerce: 'E-commerce',
       vitrine: 'Sites vitrines',
+      other: 'Autres',
     },
     caseStudyLabels: {
       challenge: 'Contexte & défi',
@@ -140,6 +141,18 @@ export default {
         title: 'Hospital Site',
         description:
           'Site vitrine pour un établissement de santé : services, équipes et prise de rendez-vous.',
+      },
+      firstwork: {
+        title: 'Firstwork',
+        description: 'Projet web — description à compléter.',
+      },
+      secondwork: {
+        title: 'Secondwork',
+        description: 'Projet web — description à compléter.',
+      },
+      thirdwork: {
+        title: 'Thirdwork',
+        description: 'Projet web — description à compléter.',
       },
     },
   },

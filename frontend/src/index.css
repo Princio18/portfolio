@@ -166,6 +166,59 @@ img {
   animation-delay: var(--delay, 0ms);
 }
 
+/* Les captures de projets se fondent dans le thème, couleur réelle au survol. */
+.project-media {
+  isolation: isolate;
+}
+
+.project-media img {
+  filter: grayscale(0.85) sepia(0.32) hue-rotate(90deg) saturate(1.65) brightness(0.58)
+    contrast(1.05);
+  transition: filter 0.7s ease, transform 0.5s ease;
+}
+
+.project-media::before,
+.project-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+
+.project-media::before {
+  background: #020806;
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+}
+
+.project-media::after {
+  background: var(--accent);
+  mix-blend-mode: color;
+  opacity: 0.22;
+}
+
+.group:focus-within .project-media img {
+  filter: none;
+}
+
+.group:focus-within .project-media::before,
+.group:focus-within .project-media::after {
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .project-media img {
+    filter: none;
+  }
+
+  .group:hover .project-media::before,
+  .group:hover .project-media::after {
+    opacity: 0;
+  }
+}
+
 /* Respect de la préférence « réduire les animations » */
 @media (prefers-reduced-motion: reduce) {
   html {
