@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Aperçu du projet HoddyTrade">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e1420"/>
+      <stop offset="1" stop-color="#101c1a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4fd1a5"/>
+      <stop offset="1" stop-color="#2b9b78"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <g opacity=".14" stroke="#4fd1a5" stroke-width="1">
+    <path d="M0 120h1280M0 240h1280M0 360h1280M0 480h1280M0 600h1280"/>
+    <path d="M160 0v720M320 0v720M480 0v720M640 0v720M800 0v720M960 0v720M1120 0v720"/>
+  </g>
+  <text x="72" y="104" fill="#4fd1a5" font-family="JetBrains Mono, monospace" font-size="20" letter-spacing="4">PROJET 05</text>
+  <text x="72" y="168" fill="#e6eaf2" font-family="Inter, system-ui, sans-serif" font-size="46" font-weight="700">HoddyTrade</text>
+  <text x="72" y="214" fill="#94a0b8" font-family="Inter, system-ui, sans-serif" font-size="22">React · Vite · React Router</text>
+  <g transform="translate(72 280)">
+    <rect width="1136" height="340" rx="20" fill="#131926" stroke="#232c3e"/>
+    <text x="800" y="275" fill="#4fd1a5" font-family="Inter, system-ui, sans-serif" font-size="220" font-weight="800" opacity=".1">HDY</text>
+    <rect x="40" y="36" width="1056" height="34" rx="10" fill="#0b111b"/>
+    <circle cx="60" cy="53" r="6" fill="#4fd1a5"/>
+    <circle cx="82" cy="53" r="6" fill="#2b9b78" opacity=".7"/>
+    <circle cx="104" cy="53" r="6" fill="#94a0b8" opacity=".5"/>
+    <rect x="40" y="96" width="680" height="200" rx="16" fill="#0b111b" stroke="#232c3e"/>
+    <path d="M200 150l70-26 70 26 30 34-34 16-6 66h-120l-6-66-34-16z" fill="url(#accent)" opacity=".8"/>
+    <path d="M250 150c0 26 40 26 40 0" stroke="#06100c" stroke-width="6" fill="none" opacity=".35"/>
+    <rect x="744" y="96" width="352" height="200" rx="16" fill="#0b111b" stroke="#232c3e"/>
+    <rect x="770" y="122" width="300" height="64" rx="12" fill="#141d2c"/>
+    <rect x="770" y="202" width="300" height="64" rx="12" fill="#141d2c"/>
+    <rect x="794" y="140" width="170" height="12" rx="6" fill="#4fd1a5" opacity=".8"/>
+    <rect x="794" y="220" width="210" height="12" rx="6" fill="#94a0b8" opacity=".5"/>
+  </g>
+</svg>

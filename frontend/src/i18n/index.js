@@ -13,6 +13,13 @@ function getInitialLanguage() {
   } catch {
     // localStorage peut être indisponible (navigation privée, restrictions).
   }
+
+  if (typeof navigator !== 'undefined' && navigator.language) {
+    const detected = navigator.language.toLowerCase()
+    const match = supportedLanguages.find((language) => detected.startsWith(language))
+    if (match) return match
+  }
+
   return 'fr'
 }
 

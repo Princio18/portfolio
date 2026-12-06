@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { useI18n } from '../hooks/useI18n.js'
 import { profile } from '../data/profile.js'
-import { CloseIcon, MenuIcon } from './Icons.jsx'
+import { CloseIcon, MenuIcon, SearchIcon } from './Icons.jsx'
 import LanguageToggle from './LanguageToggle.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
 
@@ -14,8 +14,11 @@ const links = [
   { href: '#contact', key: 'nav.contact' },
 ]
 
-export default function Navbar() {
-  const { t } = useTranslation()
+const isMac =
+  typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/.test(navigator.platform || '')
+
+export default function Navbar({ onOpenPalette }) {
+  const { t } = useI18n()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('#accueil')
@@ -83,11 +86,10 @@ export default function Navbar() {
         <a
           href="#accueil"
           onClick={() => setOpen(false)}
-          className="min-w-0 truncate pr-2 font-mono text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-sm"
+          aria-label={profile.name}
+          className="min-w-0 truncate pr-2 font-mono text-sm font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-sm"
         >
-          {'<'}
-          {profile.name}
-          {' />'}
+          <span aria-hidden="true">dkp@work</span>
         </a>
 
         <ul className="hidden items-center gap-8 md:flex">
@@ -95,7 +97,7 @@ export default function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
-                aria-current={active === link.href ? 'page' : undefined}
+                aria-current={active === link.href ? 'true' : undefined}
                 className={`text-sm transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
                   active === link.href ? 'text-accent' : 'text-muted'
                 }`}
@@ -107,6 +109,19 @@ export default function Navbar() {
         </ul>
 
         <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            aria-label={t('palette.open')}
+            aria-keyshortcuts="Control+K Meta+K"
+            title={t('palette.open')}
+            className="inline-flex h-9 items-center justify-center gap-2 rounded-lg px-2 text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          >
+            <SearchIcon width={18} height={18} />
+            <kbd className="hidden rounded border border-border bg-bg px-1.5 py-0.5 font-mono text-[10px] text-muted lg:inline">
+              {isMac ? '⌘ K' : 'Ctrl K'}
+            </kbd>
+          </button>
           <LanguageToggle />
           <ThemeToggle />
           <button
@@ -132,7 +147,7 @@ export default function Navbar() {
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
-                aria-current={active === link.href ? 'page' : undefined}
+                aria-current={active === link.href ? 'true' : undefined}
                 className={`block py-3 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
                   active === link.href ? 'text-accent' : 'text-muted'
                 }`}

@@ -14,6 +14,6 @@ export const skills = [
   },
   {
     id: 'tools',
-    items: ['Git', 'GitHub', 'Docker'],
+    items: ['Git', 'GitHub'],
   },
 ]

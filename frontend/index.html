@@ -11,10 +11,12 @@
     <meta name="theme-color" content="#0b0f17" />
     <script>
       ;(() => {
+        const root = document.documentElement
         try {
           const savedTheme = localStorage.getItem('portfolio-theme')
-          const dark = savedTheme === 'light' ? false : true
-          const root = document.documentElement
+          const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches
+          const dark =
+            savedTheme === 'dark' ? true : savedTheme === 'light' ? false : Boolean(prefersDark)
           root.classList.toggle('dark', dark)
           root.style.colorScheme = dark ? 'dark' : 'light'
           const meta = document.querySelector('meta[name="theme-color"]')
@@ -24,7 +26,8 @@
             root.lang = savedLanguage
           }
         } catch {
-          document.documentElement.classList.add('dark')
+          root.classList.add('dark')
+          root.style.colorScheme = 'dark'
         }
       })()
     </script>
@@ -35,12 +38,6 @@
       content="Développeur full stack avec 3 ans d'expérience : React, Node.js, API REST et bases de données SQL."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
-      rel="stylesheet"
-    />
     <title>Princio Kwassi DOKPO — Développeur Full Stack</title>
   </head>
   <body>
